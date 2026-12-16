@@ -64,6 +64,19 @@ code of conduct.
 To debug the extension, add breakpoints using the VS Code interface and either run the tests or the extension in
 development mode.
 
+### Releasing
+
+1. Bump the version in `package.json` and merge the change into `main`.
+2. In GitHub Actions, select **Release**, click **Run workflow**, and select `main`.
+3. Approve the deployment to the `release` environment when prompted.
+
+The workflow packages the selected commit, creates its `v<version>` tag (or reuses it if it points to that commit),
+publishes to the VS Code Marketplace and Open VSX, and creates a GitHub release with generated notes.
+
+The `release` environment must require reviewers and restrict deployments to `main`. It supplies `VSCE_PAT` for the
+Marketplace. Open VSX uses trusted publishing configured for `Shopify.ruby-extensions-pack`, repository
+`Shopify/vscode-shopify-ruby`, workflow `publish.yml`, and environment `release`.
+
 ## License
 
 The extension is available as open source under the terms of the
